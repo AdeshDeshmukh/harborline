@@ -15,7 +15,10 @@ export default function DemoPage() {
         <a href="#walkthrough" className="harbor-skip sr-only focus:not-sr-only">Skip to walkthrough</a>
         <header className="harbor-header">
           <Link href="/" prefetch={false} className="harbor-wordmark">Harborline</Link>
-          <p className="harbor-sample-label">Sample walkthrough · no real funds</p>
+          <div className="flex flex-wrap items-center gap-x-4">
+            <p className="harbor-sample-label">Sample walkthrough · no real funds</p>
+            <Link href="/demo/gateway-listing" prefetch={false} className="harbor-link">View Gateway listing</Link>
+          </div>
         </header>
         <DemoWorkspace views={{
           current: <ReviewContent screen={current} embedded />,

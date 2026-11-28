@@ -10,6 +10,8 @@ Open `/demo` from the Harborline home page to try the commitment-aware review wi
 
 The route renders fixed examples and keeps edits in the browser until restart or refresh. It needs no login, database, Gateway credentials, or funds. The existing private trading routes are separate from this walkthrough.
 
+Select **View Gateway listing** to open `/demo/gateway-listing`. The server reads the True Markets public catalog and displays the listing with a UTC check time. If the catalog is unavailable or the listing cannot be validated, the page shows an unavailable state. The listing is independent of the fictional order in the walkthrough.
+
 ## Run the browser regression
 
 ```sh

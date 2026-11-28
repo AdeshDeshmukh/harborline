@@ -21,6 +21,15 @@ function page(value: unknown): Record<string, unknown>[] {
   if (row.pagination !== undefined && object(row.pagination).next_cursor !== null) return invalid();
   return row.data.map(object);
 }
+
+export function normalizePublicStockListing(value: unknown, assetId: string) {
+  const matches = page(value).filter(row => typeof row.id === "string" && row.id.toLowerCase() === assetId);
+  if (matches.length !== 1) return invalid();
+  const row = matches[0];
+  if (row.chain !== "solana" || row.venue !== "defi" || row.type !== "spot" || row.asset_class !== "stock") return invalid();
+  return { id: assetId, symbol: text(row.symbol), name: text(row.name), chain: row.chain, venue: row.venue, status: text(row.status) };
+}
+
 export function validateRoute(value: RouteIdentity): RouteIdentity {
   if (!value || !isSolanaAddress(value.stockAddress) || value.stockAddress === SOLANA_USDC_MINT || id(value.stockId) === id(value.cashId)) throw new ReadContractError("unsupported_route");
   return Object.freeze({ stockId: id(value.stockId), stockAddress: value.stockAddress, cashId: id(value.cashId) });

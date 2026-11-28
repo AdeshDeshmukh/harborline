@@ -6,6 +6,7 @@ was created in this audit. No live integration proof exists from this work.
 
 ## Evidence already available
 
+- HL-31 local app preview, 28 November 2026 at 13:44:50 UTC. A signed-out visit from the sample walkthrough displayed the True Markets public catalog listing `SPYX` (`0016331d-4c93-4dcd-87d5-12e0ff36f931`) on Solana with provider status `active`. The catalog read used no credentials. This verifies the read-only app surface from the local machine. Deployment-origin access and organizer acceptance remain pending.
 - Official guide review: [API contracts](../api-contracts.md).
 - Decisions, all seven Phase 0 questions and named blockers:
   [decision register](../decisions.md).
